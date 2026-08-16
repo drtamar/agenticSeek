@@ -7,7 +7,7 @@ import asyncio
 
 from sources.llm_provider import Provider
 from sources.interaction import Interaction
-from sources.agents import Agent, CoderAgent, CasualAgent, FileAgent, PlannerAgent, BrowserAgent, McpAgent
+from sources.agents import Agent, CoderAgent, CasualAgent, FileAgent, PlannerAgent, BrowserAgent, McpAgent, ScreenplayAgent
 from sources.browser import Browser, create_driver
 from sources.utility import pretty_print
 
@@ -43,6 +43,9 @@ async def main():
         FileAgent(name="File Agent",
                   prompt_path=f"prompts/{personality_folder}/file_agent.txt",
                   provider=provider, verbose=False),
+        ScreenplayAgent(name="Screenwriter",
+                        prompt_path=f"prompts/{personality_folder}/screenplay_agent.txt",
+                        provider=provider, verbose=False),
         BrowserAgent(name="Browser",
                      prompt_path=f"prompts/{personality_folder}/browser_agent.txt",
                      provider=provider, verbose=False, browser=browser),
