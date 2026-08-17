@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
-import axios from "axios";
 import "./App.css";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { ResizableLayout } from "./components/ResizableLayout";
+import { SettingsSheet } from "./components/SettingsSheet";
+import * as api from "./services/api";
 import faviconPng from "./logo.png";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-console.log("Using backend URL:", BACKEND_URL);
 
 function App() {
   const [query, setQuery] = useState("");
@@ -19,12 +17,16 @@ function App() {
   const [isOnline, setIsOnline] = useState(false);
   const [status, setStatus] = useState("Agents ready");
   const [expandedReasoning, setExpandedReasoning] = useState(new Set());
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [backendUrl, setBackendUrlState] = useState(() => api.getBackendUrl());
+  const [hasConfiguredBackend, setHasConfiguredBackend] = useState(() =>
+    api.hasSavedBackendUrl()
+  );
   const messagesEndRef = useRef(null);
 
   const fetchLatestAnswer = useCallback(async () => {
     try {
-      const res = await axios.get(`${BACKEND_URL}/latest_answer`);
-      const data = res.data;
+      const data = await api.fetchLatestAnswer();
 
       updateData(data);
       if (!data.answer || data.answer.trim() === "") {
@@ -67,26 +69,17 @@ function App() {
 
   const checkHealth = async () => {
     try {
-      await axios.get(`${BACKEND_URL}/health`);
+      await api.checkHealth();
       setIsOnline(true);
-      console.log("System is online");
     } catch {
       setIsOnline(false);
-      console.log("System is offline");
     }
   };
 
   const fetchScreenshot = async () => {
     try {
-      const timestamp = new Date().getTime();
-      const res = await axios.get(
-        `${BACKEND_URL}/screenshots/updated_screen.png?timestamp=${timestamp}`,
-        {
-          responseType: "blob",
-        }
-      );
-      console.log("Screenshot fetched successfully");
-      const imageUrl = URL.createObjectURL(res.data);
+      const blob = await api.fetchScreenshot();
+      const imageUrl = URL.createObjectURL(blob);
       setResponseData((prev) => {
         if (prev?.screenshot && prev.screenshot !== "placeholder.png") {
           URL.revokeObjectURL(prev.screenshot);
@@ -149,11 +142,18 @@ function App() {
     setIsLoading(false);
     setError(null);
     try {
-      await axios.get(`${BACKEND_URL}/stop`);
+      await api.stopAgent();
       setStatus("Requesting stop...");
     } catch (err) {
       console.error("Error stopping the agent:", err);
     }
+  };
+
+  const handleBackendSaved = (saved) => {
+    setBackendUrlState(saved);
+    setHasConfiguredBackend(api.hasSavedBackendUrl());
+    setError(null);
+    checkHealth();
   };
 
   const handleSubmit = async (e) => {
@@ -168,15 +168,7 @@ function App() {
     setError(null);
 
     try {
-      console.log("Sending query:", query);
-      setQuery("waiting for response...");
-      const res = await axios.post(`${BACKEND_URL}/query`, {
-        query,
-        tts_enabled: false,
-      });
-      setQuery("Enter your query...");
-      console.log("Response:", res.data);
-      const data = res.data;
+      const data = await api.postQuery(query, { ttsEnabled: false });
       updateData(data);
     } catch (err) {
       console.error("Error:", err);
@@ -222,6 +214,31 @@ function App() {
           </div>
         </div>
         <div className="header-actions">
+          <button
+            type="button"
+            className="action-button"
+            onClick={() => setIsSettingsOpen(true)}
+            aria-label="Backend settings"
+            title={`Backend: ${backendUrl || "not set"}`}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="action-text">Settings</span>
+          </button>
           <a
             href="https://github.com/Fosowl/agenticSeek"
             target="_blank"
@@ -295,9 +312,29 @@ function App() {
             </div>
             {isOnline && <div className="loading-animation">{status}</div>}
             {!isLoading && !isOnline && (
-              <p className="loading-animation">
-                System offline. Deploy backend first.
-              </p>
+              <div className="offline-notice">
+                <p className="offline-title">Can't reach the backend</p>
+                <p className="offline-detail">
+                  {hasConfiguredBackend ? (
+                    <>
+                      Tried <code>{backendUrl}</code>. Check that AgenticSeek is
+                      running and reachable from this device.
+                    </>
+                  ) : (
+                    <>
+                      On a phone you need to point this app at your computer's
+                      LAN address, not localhost.
+                    </>
+                  )}
+                </p>
+                <button
+                  type="button"
+                  className="offline-action"
+                  onClick={() => setIsSettingsOpen(true)}
+                >
+                  Set backend URL
+                </button>
+              </div>
             )}
             <form onSubmit={handleSubmit} className="input-form">
               <input
@@ -410,6 +447,11 @@ function App() {
           </div>
         </ResizableLayout>
       </main>
+      <SettingsSheet
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        onSaved={handleBackendSaved}
+      />
     </div>
   );
 }

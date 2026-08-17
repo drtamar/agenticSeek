@@ -55,12 +55,29 @@
 @media (max-width: 768px) {
   .resizable-container {
     flex-direction: column;
+    gap: 12px;
   }
 
+  /*
+   * Sizing these panes at 50vh each totalled 100vh inside a container only
+   * (100vh - header) tall, so the first pane overflowed its box and the second
+   * one was drawn over the message composer, hiding it. Sharing the container
+   * with flex keeps both panes inside the shell; each scrolls internally.
+   */
   .resizable-left,
   .resizable-right {
     width: 100% !important;
-    height: 50vh;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .resizable-left {
+    flex: 3 1 0;
+  }
+
+  .resizable-right {
+    flex: 2 1 0;
   }
 
   .resize-handle {

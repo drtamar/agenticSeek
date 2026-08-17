@@ -194,6 +194,14 @@ class AgentRouter:
             ("Search the web for tutorials on web development and build a sample site", "HIGH"),
             ("Create a Node.js app to query a public API for event listings and display them", "HIGH"),
             ("Find a file named ‘budget.xlsx’, analyze its data, and generate a chart", "HIGH"),
+            ("Write a professional screenplay about a heist gone wrong", "LOW"),
+            ("Can you write me a short film script, genre horror, aimed at adults, should feel unsettling", "LOW"),
+            ("I need a TV pilot script, comedy, for a general audience", "LOW"),
+            ("Turn this idea into a movie script that feels hopeful and inspiring", "LOW"),
+            ("Write a screenplay scene where two rivals reconcile", "LOW"),
+            ("Can you draft a feature film script about first contact with aliens", "LOW"),
+            ("Research the history of the Cold War on the web, then write a spy screenplay based on real events", "HIGH"),
+            ("Find recent news about climate change and turn it into a documentary-style screenplay", "HIGH"),
         ]
         random.shuffle(few_shots)
         texts = [text for text, _ in few_shots]
@@ -350,6 +358,21 @@ class AgentRouter:
             ("can you find research.pdf in my drive", "files"),
             ("hi", "talk"),
             ("hello", "talk"),
+            ("Write a professional screenplay about a heist gone wrong", "screenplay"),
+            ("Can you write me a short film script, genre horror, aimed at adults, should feel unsettling", "screenplay"),
+            ("I need a TV pilot script, comedy, for a general audience", "screenplay"),
+            ("Turn this idea into a movie script that feels hopeful and inspiring", "screenplay"),
+            ("Write a screenplay scene where two rivals reconcile", "screenplay"),
+            ("Can you draft a feature film script about first contact with aliens", "screenplay"),
+            ("I want a script for a romantic comedy targeted at young adults", "screenplay"),
+            ("Write me a movie script, genre thriller, audience should feel tense throughout", "screenplay"),
+            ("Can you format this story idea into a proper screenplay with scene headings and dialogue", "screenplay"),
+            ("Write a screenplay for a children's animated short about friendship", "screenplay"),
+            ("I have a premise for a drama film, can you turn it into a full script", "screenplay"),
+            ("Write dialogue and scene directions for a two-character stage play", "screenplay"),
+            ("Can you write a pilot episode script for a sci-fi TV show", "screenplay"),
+            ("Draft a screenplay scene set in a courtroom, genre legal drama", "screenplay"),
+            ("Write a fountain-format screenplay about a detective solving a murder", "screenplay"),
         ]
         random.shuffle(few_shots)
         texts = [text for text, _ in few_shots]

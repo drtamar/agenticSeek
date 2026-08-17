@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AgenticSeek is self-hosted and normally reached over plain HTTP on a private
+  network (http://192.168.x.x:7777). Android blocks cleartext by default from
+  API 28 onward, so without this every request fails with a
+  CLEARTEXT_COMMUNICATION_NOT_PERMITTED error.
+
+  Cleartext is therefore permitted, but the app still opts in to the system
+  trust store for any HTTPS backend the user configures.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Lets a user point the app at a backend behind their own
+                 self-signed certificate, which is common for a home LAN. -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

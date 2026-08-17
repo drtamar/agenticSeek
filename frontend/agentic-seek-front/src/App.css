@@ -876,3 +876,203 @@ body {
     height: 34px;
   }
 }
+
+/* ==========================================================================
+   Mobile / PWA corrections
+   Appended last so these win over the earlier breakpoints above.
+   ========================================================================== */
+
+/* Offline / first-run notice ------------------------------------------------ */
+.offline-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 16px;
+  margin: 8px 0;
+  border: 1px solid var(--border-color, #d0d0d0);
+  border-radius: 12px;
+  background: var(--bg-secondary, rgba(127, 127, 127, 0.06));
+}
+
+.offline-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.offline-detail {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary, #666666);
+}
+
+.offline-detail code {
+  word-break: break-all;
+}
+
+.offline-action {
+  margin-top: 4px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent-color, #4a7dff);
+  color: #ffffff;
+}
+
+/* Safe-area insets for notched devices -------------------------------------- */
+@supports (padding: max(0px)) {
+  .header {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .main {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 768px) {
+  /* A 16px minimum is required: below it, Chrome on Android zooms the viewport
+     when the field takes focus and the user is left scrolled sideways. */
+  .input-form input {
+    font-size: 16px;
+  }
+
+  /* Restore accessible touch targets (44px minimum). */
+  .input-form .icon-button,
+  .input-form .icon-button.stop-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .header-actions .action-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Label text crowds the header on a phone; the icons carry the meaning and
+     each control keeps its aria-label. */
+  .header-actions .action-text {
+    display: none;
+  }
+
+  /* The earlier breakpoints pin these to 50vh with a 400px floor, which
+     overflows a phone viewport and pushed the composer behind the Computer
+     View panel. Let each pane fill its flex slot and scroll its own content. */
+  .chat-section,
+  .computer-section {
+    height: 100%;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Long tool output and code must scroll on their own rather than forcing the
+     page sideways. */
+  .block pre {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@media (max-width: 480px) {
+  .input-form input {
+    font-size: 16px;
+  }
+
+  .input-form .icon-button,
+  .input-form .icon-button.stop-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chat-section,
+  .computer-section {
+    padding: 14px;
+    min-height: 0;
+  }
+}
+
+/* Header fits the narrowest phones ------------------------------------------
+   The brand, status pill and three action buttons measured 475px wide against
+   a 412px (and 320px) viewport, so the GitHub button was clipped off-screen.
+   Let the brand shrink and truncate while the controls keep their size. */
+@media (max-width: 768px) {
+  .header {
+    gap: 8px;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .header-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .header-brand h1,
+  .header h1 {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logo-container,
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .header-status,
+  .header-actions {
+    flex: 0 0 auto;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .action-button {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* The coloured dot already conveys online/offline. */
+  .header-status .status-text {
+    display: none;
+  }
+
+  .header-brand h1,
+  .header h1 {
+    font-size: 1rem;
+  }
+}
+
+/* Never let the page itself scroll horizontally on a phone. */
+@media (max-width: 768px) {
+  html,
+  body,
+  .app {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}

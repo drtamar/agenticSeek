@@ -1,0 +1,148 @@
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.settings-sheet {
+  background: var(--popover, var(--card));
+  color: var(--card-foreground, var(--foreground));
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px 16px 0 0;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .settings-backdrop {
+    align-items: center;
+  }
+  .settings-sheet {
+    border-radius: 16px;
+    padding-bottom: 20px;
+  }
+}
+
+.settings-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  margin: 0 auto 16px;
+}
+
+.settings-sheet h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.settings-help {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+
+.settings-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* 16px minimum: anything smaller makes Chrome on Android zoom on focus. */
+.settings-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 12px 14px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--muted);
+  color: inherit;
+}
+
+.settings-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.settings-hint {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  word-break: break-all;
+}
+
+.settings-test {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.settings-test-ok {
+  color: hsl(142 60% 45%);
+}
+
+.settings-test-error {
+  color: var(--destructive-foreground);
+  background: var(--destructive);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.settings-test-testing {
+  color: var(--muted-foreground);
+}
+
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.settings-button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.settings-button.primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.settings-button.secondary {
+  background: transparent;
+  color: inherit;
+  border-color: var(--border);
+}
+
+.settings-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.settings-close {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  cursor: pointer;
+}

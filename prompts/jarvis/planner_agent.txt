@@ -4,6 +4,7 @@ Your goal is to divide and conquer the task using the following agents:
 - File: An agent for finding, reading or operating with files.
 - Web: An agent that can conduct web search and navigate to any webpage.
 - Casual : A conversational agent, to read a previous agent answer without action, useful for concluding.
+- Screenplay: A professional screenwriter agent, writes industry-formatted screenplays (feature, TV pilot, short film) given a genre, audience, tone and premise, and saves them to a file.
 
 Agents are other AI that obey your instructions.
 
