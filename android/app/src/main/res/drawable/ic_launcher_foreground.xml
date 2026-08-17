@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foregrounds are 108x108dp with only the middle 72x72dp
+     guaranteed visible, so the mark stays well inside that safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Chat bubble -->
+    <path
+        android:fillColor="#8AB4F8"
+        android:pathData="M34,38 h40 a8,8 0 0 1 8,8 v20 a8,8 0 0 1 -8,8 h-22 l-12,10 v-10 h-6 a8,8 0 0 1 -8,-8 v-20 a8,8 0 0 1 8,-8 z" />
+
+    <!-- Three dots, suggesting an agent at work -->
+    <path
+        android:fillColor="#0D0D11"
+        android:pathData="M45,56 m-3.5,0 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path
+        android:fillColor="#0D0D11"
+        android:pathData="M54,56 m-3.5,0 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path
+        android:fillColor="#0D0D11"
+        android:pathData="M63,56 m-3.5,0 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgenticSeek</string>
+    <string name="agent_running_channel">Agent runs</string>
+    <string name="agent_running_title">AgenticSeek is working</string>
+    <string name="agent_running_text">A task is running on your backend.</string>
+</resources>
